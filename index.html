@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Blue Calendar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #007bff;
+            --dark-blue: #0056b3;
+            --light-blue: #e7f1ff;
+            --bg-white: #ffffff;
+            --text-main: #333;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .calendar-container {
+            background: var(--bg-white);
+            width: 90%;
+            max-width: 400px;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        /* Header Section */
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .calendar-header h2 {
+            font-weight: 600;
+            color: var(--primary-blue);
+            font-size: 1.5rem;
+        }
+
+        .nav-btn {
+            background: var(--light-blue);
+            border: none;
+            padding: 8px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            color: var(--primary-blue);
+            transition: 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        /* Grid Layout */
+        .calendar-body {
+            width: 100%;
+        }
+
+        .weeks {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            font-weight: 600;
+            color: #888;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            text-align: center;
+        }
+
+        .days div {
+            padding: 10px 0;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: 0.2s;
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        .days div:hover {
+            background: var(--light-blue);
+        }
+
+        .days div.today {
+            background: var(--primary-blue);
+            color: white;
+            font-weight: 600;
+        }
+
+        .days div.empty {
+            cursor: default;
+        }
+
+        .days div.empty:hover {
+            background: none;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="calendar-container">
+    <div class="calendar-header">
+        <button class="nav-btn" onclick="changeMonth(-1)">&#10094;</button>
+        <h2 id="monthDisplay">Januari 2026</h2>
+        <button class="nav-btn" onclick="changeMonth(1)">&#10095;</button>
+    </div>
+
+    <div class="calendar-body">
+        <div class="weeks">
+            <div>Min</div><div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div>
+        </div>
+        <div id="daysGrid" class="days">
+            </div>
+    </div>
+</div>
+
+<script>
+    let date = new Date();
+
+    function renderCalendar() {
+        const monthDisplay = document.getElementById('monthDisplay');
+        const daysGrid = document.getElementById('daysGrid');
+
+        const months = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", 
+                        "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+        
+        monthDisplay.innerText = `${months[date.getMonth()]} ${date.getFullYear()}`;
+
+        // Cari hari pertama di bulan ini
+        const firstDayIndex = new Date(date.getFullYear(), date.getMonth(), 1).getDay();
+        
+        // Cari jumlah hari di bulan ini
+        const lastDay = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+
+        let days = "";
+
+        // Tambahkan kotak kosong untuk hari sebelum tanggal 1
+        for (let x = firstDayIndex; x > 0; x--) {
+            days += `<div class="empty"></div>`;
+        }
+
+        // Tambahkan tanggal 1 sampai akhir bulan
+        for (let i = 1; i <= lastDay; i++) {
+            const isToday = i === new Date().getDate() && 
+                            date.getMonth() === new Date().getMonth() && 
+                            date.getFullYear() === new Date().getFullYear();
+            
+            days += `<div class="${isToday ? 'today' : ''}">${i}</div>`;
+        }
+
+        daysGrid.innerHTML = days;
+    }
+
+    function changeMonth(step) {
+        date.setMonth(date.getMonth() + step);
+        renderCalendar();
+    }
+
+    renderCalendar();
+</script>
+
+</body>
+</html>
